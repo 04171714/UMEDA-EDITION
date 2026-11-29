@@ -1,8 +1,11 @@
 # ======================================================
 # UMEDA Edition 編集画面（Decap CMS）の設定
 # ======================================================
+# ログインは GitHub アカウントで行う（NetlifyのOAuth連携を利用）。
+# 一度ログインすれば、同じブラウザでは次から開くだけで使える。
 backend:
-  name: git-gateway
+  name: github
+  repo: 04171714/UMEDA-EDITION
   branch: main
 
 # 下書き→確認待ち→公開の3段階で管理する。
@@ -10,8 +13,8 @@ backend:
 publish_mode: editorial_workflow
 
 locale: ja
-site_url: /
-display_url: /
+site_url: https://umeda-edition.netlify.app
+display_url: https://umeda-edition.netlify.app
 logo_url: /admin/logo.svg
 
 media_folder: images/uploads
