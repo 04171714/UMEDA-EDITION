@@ -5,16 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>UMEDA Edition 編集画面</title>
-  <!-- ログイン（Netlify Identity） -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <!-- 編集画面本体（Decap CMS） -->
+  <!-- 編集画面本体（Decap CMS）。ログインは GitHub（このサイトの /auth → /callback を経由） -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   <script>
     // 記事プレビューをサイトと同じ見た目に近づける
     CMS.registerPreviewStyle("/style.css");
     CMS.registerPreviewStyle("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Noto+Sans+JP:wght@300;400&display=swap");
+    // ログインの窓口をこのサイト自身にする（アドレスが変わってもそのまま動く）
+    CMS.init({
+      config: {
+        backend: {
+          name: "github",
+          repo: "04171714/UMEDA-EDITION",
+          branch: "main",
+          base_url: location.origin,
+          auth_endpoint: "auth"
+        },
+        site_url: location.origin,
+        display_url: location.origin
+      }
+    });
   </script>
 </body>
 </html>

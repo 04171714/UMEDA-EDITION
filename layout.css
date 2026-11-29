@@ -1,0 +1,107 @@
+/* ======================================================
+   UMEDA Edition — メゾンドボーテ型レイアウト（style.css の後に読み込む）
+   PC：本文＋右サイドバーの2列 ／ スマホ：1列
+   ====================================================== */
+
+/* ---- ヘッダー：濃色の帯 ---- */
+header.site{background:#1C1C1C;color:#F4F2EC;border-bottom:0}
+header.site .tagline{color:#A9A6A0}
+header.site .logo{color:#F4F2EC}
+header.site .iconbtn{color:#F4F2EC}
+header.site .iconbtn .bars i{background:#F4F2EC}
+
+/* ---- 2列レイアウト ---- */
+.layout{max-width:1040px;margin:0 auto}
+.main{min-width:0}
+.pc-only{display:none}
+@media (min-width:900px){
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:40px;align-items:start}
+  .pc-only{display:block}
+  .sp-only{display:none}
+}
+
+/* ---- 見出し ---- */
+.h-sec{font-family:var(--latin);font-weight:400;font-size:clamp(24px,5vw,30px);letter-spacing:.04em;text-align:center;padding:36px 0 8px;border-bottom:1px solid var(--ink);margin:0}
+.h-side{font-family:var(--latin);font-weight:400;font-size:24px;letter-spacing:.04em;text-align:center;padding:30px 0 6px;border-bottom:1px solid var(--ink);margin:0 0 14px}
+
+/* ---- 表紙カード（New Column・一覧） ---- */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px;padding-top:18px}
+@media (min-width:600px){.cgrid{gap:30px 16px}}
+.card{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .ph{aspect-ratio:3/4}
+.card:hover .pimg{opacity:.88}
+.cmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#4A4946;padding:0 4px;line-height:1.6}
+.cmeta .sep{width:1px;height:12px;background:#BDBAB3}
+.cmeta .chip{font-size:10px;padding:1px 8px;border-radius:3px}
+.ct{margin:0;padding:0 4px;font-size:13px;line-height:1.65;font-weight:400;letter-spacing:.03em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:auto-phrase}
+.card .cn{padding:0 4px;margin-top:-4px;color:var(--grey);font-size:12px;letter-spacing:.06em}
+@media (min-width:600px){.ct{font-size:14px}}
+
+/* ---- Pick Up：横長バナーが流れる ---- */
+.pickslot{margin:16px 0 0}
+.pkb{flex:0 0 100%;scroll-snap-align:start;display:block;background:var(--paper)}
+.pkb .ph{aspect-ratio:16/9}
+.pkb-cap{display:flex;flex-direction:column;gap:2px;padding:10px 14px 14px;min-width:0}
+.pkb-cap .s{font-family:var(--latin);font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.pkb-cap b{font-family:var(--display);font-weight:500;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pkb-cap .nm{font-size:12px;color:var(--grey);letter-spacing:.1em}
+
+/* ---- ランキング（本文側） ---- */
+.rlist.fade{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.rrow{grid-template-columns:32% 1fr;gap:16px;padding:20px 2px}
+.rrow h3{font-size:15px}
+.rrow .readmore{max-width:260px;margin:0 auto}
+@media (max-width:600px){.rrow{gap:12px;padding:16px 0}.rrow h3{font-size:14px}.rrow p{font-size:12px;-webkit-line-clamp:3}.rrow .badge{width:30px;height:30px;font-size:17px}.rrow .thumb{padding:8px 0 0 8px}}
+.morecircle{width:110px;height:110px;font-size:24px;margin-top:-30px;position:relative}
+.morecircle svg{width:36px;height:16px;margin-top:-14px}
+
+/* ---- 広告枠 ---- */
+.main .adslot.ad{margin:28px 0 0}
+.side .adslot.ad{margin:16px 0 0}
+.adslot.ad .adtrack{border:0}
+.adslot.ad .adcard{aspect-ratio:auto;background:var(--white);display:flex;flex-direction:column;border:1px solid var(--line)}
+.adcard .adimg{aspect-ratio:16/5;background:var(--paper);overflow:hidden}
+.adcard .adimg img{width:100%;height:100%;object-fit:cover;display:block}
+.adcap{margin:0;padding:8px 12px 10px;font-size:13px;line-height:1.6;font-weight:500;letter-spacing:.03em;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.side .adcap{font-size:12px;padding:6px 10px 8px}
+
+/* ---- サイドバー ---- */
+.side{padding-bottom:8px}
+.side .sbox{margin:0 2px}
+.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.models a{position:relative;display:block}
+.models .ph{aspect-ratio:1/1}
+.models .nm{position:absolute;left:0;right:0;bottom:0;background:rgba(28,28,28,.8);color:#fff;font-family:var(--display);font-size:10.5px;letter-spacing:.04em;text-align:center;padding:2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.6}
+.models .noimg span{font-size:10px}
+.srank{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.srank .thumb{position:relative;padding:8px 0 0 8px;display:block}
+.srank .badge{position:absolute;top:0;left:0;width:22px;height:22px;display:grid;place-items:center;color:#fff;font-family:var(--latin);font-size:13px;z-index:2}
+.srank .ph{aspect-ratio:3/4}
+.srank h3{font-family:var(--body);font-weight:500;font-size:12.5px;line-height:1.55;letter-spacing:.02em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.srank p{margin:4px 0 6px;font-size:11px;line-height:1.6;color:#55534F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srank .readmore{display:block;text-align:center;background:#2B2B2B;color:#fff;font-size:11px;letter-spacing:.12em;padding:5px}
+
+/* ---- 記事ページ（本文の列に収める） ---- */
+.layout .a-cover{gap:28px;padding:24px 0 40px}
+.layout .a-body{padding-top:32px}
+.layout .sp-hero{margin-top:12px}
+@media (max-width:600px){.a-body{font-size:15px}}
+
+/* ---- フッター：灰色、カテゴリと記事数 ---- */
+footer.site{background:#8A8883;color:#fff;margin-top:64px;padding:44px 0 28px;font-size:13px}
+footer.site .wrap.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;max-width:1040px}
+footer.site h4{font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:.08em;color:#fff;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.55)}
+footer.site ul{font-family:var(--body);letter-spacing:.04em;gap:6px;font-size:13px}
+footer.site a:hover{opacity:.7;color:#fff}
+.fcap{margin:14px 0 6px;font-family:var(--latin);font-size:12px;letter-spacing:.24em;color:#F1EFEA}
+.fsns{display:flex;gap:18px;padding-top:6px}
+.fsns svg{width:26px;height:26px;color:#fff}
+.flogo .logo{display:inline-flex;flex-direction:column;line-height:.95;color:#fff}
+.flogo .logo b{font-family:var(--latin);font-weight:500;font-size:28px;letter-spacing:.16em}
+.flogo .logo i{font-family:var(--latin);font-style:italic;font-size:18px;letter-spacing:.08em;padding-left:40px}
+.flogo p{font-size:12px;margin:14px 0 0;line-height:1.9}
+footer.site .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.45);padding-top:14px;font-family:var(--latin);letter-spacing:.24em;font-size:11px;color:#fff}
+@media (max-width:760px){footer.site .wrap.fgrid{grid-template-columns:1fr;gap:28px}}
+
+/* ---- 見出しは改行どおり、どこでも3行まで ---- */
+.rrow h3,.slide .st h2{-webkit-line-clamp:3}
